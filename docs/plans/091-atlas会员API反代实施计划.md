@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 编号 | 091 |
-| 状态 | in-progress |
+| 状态 | done |
 | 负责人 | AI |
 | 创建日期 | 2026-12-08 |
 | 最后更新 | 2026-12-08 |
@@ -26,10 +26,10 @@
 | T2 | 更新 `deploy/nginx/conf.d/atlas.conf` | T1 | 443 与 8081 各含 `/api/`、`/media/`；与请求代码块逐字一致 | done（2026-12-08） |
 | T3 | 补设计/计划文档 | T2 | 091 设计与计划入库，状态与实施一致 | done（2026-12-08） |
 | T4 | 提交并升级版本 | T2/T3 | pre-commit 自动 `1.0.X` 自增；`VERSION` 与 tag 一致 | done（见本次提交） |
-| T5 | `deploy.sh --with-nginx --skip-build` 同步并 reload | T4 | `/srv/nginx.prev` 已备份；`nginx -t` 通过；reload 成功 | todo |
-| T6 | 线上验收（R1–R5） | T5 | 公网 `/api/health` JSON、`/media/` 可达、8081 一致、三站 200、HSTS 仍在 | todo |
-| T7 | 回复 `/srv/ops` 请求并记 journal | T6 | 请求 `status: done` + `## 回复`；journal 一行 | todo |
-| T8 | 文档回填（ROADMAP/README/部署待办） | T6 | 三处记录与线上一致 | todo |
+| T5 | `deploy.sh --with-nginx --skip-build` 同步并 reload | T4 | `/srv/nginx.prev` 已备份；`nginx -t` 通过；reload 成功 | done（2026-12-08 16:42） |
+| T6 | 线上验收（R1–R5） | T5 | 公网 `/api/health` JSON、`/media/` 可达、8081 一致、三站 200、HSTS 仍在 | done（2026-12-08） |
+| T7 | 回复 `/srv/ops` 请求并记 journal | T6 | 请求 `status: done` + `## 回复`；journal 一行 | done（2026-12-08） |
+| T8 | 文档回填（ROADMAP/README/部署待办） | T6 | 三处记录与线上一致 | done（本次提交） |
 
 ## 3. 依赖与顺序
 
@@ -59,10 +59,10 @@ curl -s -o /dev/null -w '%{http_code}\n' https://quiz.openapp.asia/v1/meta
 | `atlas-api` 状态 | active，`127.0.0.1:8090` LISTEN，本地 `/api/health` 200 |
 | 仓库配置 vs 请求 | `diff` 无差异 |
 | `nginx -t` | 通过 |
-| 公网 `/api/health` | 发布后填写 |
-| 8081 调试口 | 同上 |
-| atlas 静态站 / quiz / 官网 | 均 200，HSTS 保留 |
-| state 登记 | `state/quizgo.json` 的 `conf.d/atlas.conf` md5 已更新 |
+| 公网 `/api/health` | HTTP/2 200，`{"ok":true,"service":"atlas-api",…,"media":"local"}`，`content-type: application/json` |
+| 8081 调试口 | 同一 JSON，与 443 一致 |
+| atlas 静态站 / quiz / 官网 | 均 200；atlas 首页 HSTS 仍在；`/media/nope.txt` 由 atlas-api 返回 JSON 400（不再落到 SPA） |
+| state 登记 | `state/quizgo.json` 的 `conf.d/atlas.conf` md5 = `fe932e57…`，与仓库/服务器一致 |
 
 ## 6. 回滚方案
 

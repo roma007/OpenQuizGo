@@ -150,10 +150,10 @@
   - 配置：`conf.d/www.conf` + `00-default.conf` 同步改；compose 挂 `/srv/www:ro`；`deploy.sh` 的 `nginxMd5` 扩到 4 项
   - 仍未做：`status.sh` 官网探测（T10）、正式站产物与 `/downloads/` 限速（T11）、HSTS 评估（T12）
   - 注意：公安备案审核期内只新增了 `server_name`，未改 DNS / 公网 IP / 端口
-- [ ] **Atlas 会员 API 反代**（091）：`atlas.conf` 的 443 与 8081 各加 `location /api/`、`/media/`
+- [x] **Atlas 会员 API 反代**（091，`1.0.77`）：`atlas.conf` 的 443 与 8081 各加 `location /api/`、`/media/`
       → `127.0.0.1:8090`（`atlas-api.service`，仅回环监听）；不新增公网端口、不改证书
   - 上游请求：`/srv/ops/requests/2026-12-08-atlas-api-proxy.md`（Atlas 提出）
-  - 验收：公网 `/api/health` 返回 JSON、`/media/*` 可达、8081 一致、atlas/quiz/官网三站不受影响
+  - 验收（2026-12-08）：公网 `/api/health` 返回 JSON、`/media/*` 已到 atlas-api、8081 一致、atlas/quiz/官网三站均 200
 - [ ] **APP 备案**（工信部 APP 备案 + 公安 APP 备案）：家长端/电视端上架应用商店前必须做，建议排 089
 
 > 踩坑记录：`/srv/nginx/nginx.conf` 是单文件 bind 挂载，`rsync` 默认 rename 会换 inode，
