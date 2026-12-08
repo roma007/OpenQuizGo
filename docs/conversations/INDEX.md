@@ -1,12 +1,13 @@
 # 对话归档索引
 
 > 本文件由 `scripts/archive-conversation.mjs` 自动生成，请勿手工编辑。
-> 最后更新：2026-11-25 22:29:46
+> 最后更新：2026-12-08 16:44:30
 
-共 9 条归档。
+共 10 条归档。
 
 | 日期 | 时间 | 标题 | 消息数 | 会话 ID |
 | --- | --- | --- | --- | --- |
+| 2026-12-08 | 16:38:03 | [[redacted:session-title:ses_dab328071ffeF6hJakoq51o8k5]](2026-12-08-001-%5Bredacted-session-title-ses_dab328071ffe.md) | 30 | `ses_dab328071ffeF6hJakoq51o8k5` |
 | 2026-11-25 | 21:00:31 | [提交](2026-11-25-001-%E6%8F%90%E4%BA%A4.md) | 43 | `ses_ded34dee2ffeTsASvrOuAH5zZG` |
 | 2026-11-16 | 13:10:23 | [[redacted:session-title:ses_e1d3c87f2ffeuzLHTxHrlVAVF2]](2026-11-16-001-%5Bredacted-session-title-ses_e1d3c87f2ffe.md) | 186 | `ses_e1d3c87f2ffeuzLHTxHrlVAVF2` |
 | 2026-11-15 | 18:34:33 | [家长端每次答题题量配置](2026-11-15-002-%E5%AE%B6%E9%95%BF%E7%AB%AF%E6%AF%8F%E6%AC%A1%E7%AD%94%E9%A2%98%E9%A2%98%E9%87%8F%E9%85%8D%E7%BD%AE.md) | 473 | `ses_e213a1b51ffe846gOOmdSNyiWW` |
