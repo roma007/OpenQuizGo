@@ -169,11 +169,17 @@
 
 | 时间 | 动作 | 负责 | 判定 |
 | --- | --- | --- | --- |
-| 2026-12-31 前 | 回复续期归属与方式（同名覆盖 / 改 acme.sh） | Atlas（`2026-11-24-quizgo-to-atlas-gongan-and-cert.md`） | 请求里有明确的「谁执行 + 走哪条路」 |
-| 2027-01-22（到期前 30 天） | 阿里云重新申请 DV，下载 pem/key | 证书持有人（当前为 Atlas） | 新证书 `notAfter` ≥ 2027-05 |
-| 2027-01-25 起 | 覆盖同名文件（`600`/`ecs-user`）→ `nginx -t` → `nginx -s reload` | 我方执行 `--with-nginx` 或手工 | 见下方复验清单 |
+| ~~2026-12-31 前~~ **已确认（2026-11-24）** | Atlas 回复：选**方案 1 同名覆盖**，**Atlas 执行**，不改文件名/路径/共享 conf | Atlas（`2026-11-24-quizgo-to-atlas-gongan-and-cert.md`，`status: done`） | ✅ 已确认 |
+| 2027-01-15 前后（到期前约 37 天） | 阿里云控制台重新申请 DV（自动 DNS 验证）→ 下载 Nginx 格式 → 覆盖 `/srv/nginx/certs/<域名>.pem/.key`（600 / `ecs-user` / 目录 700）+ 私钥 modulus 校验 | **Atlas** | 新证书 `notAfter` ≥ 2027-05 |
+| 覆盖后当天 | `docker exec quizgo-web-1 nginx -t && docker exec quizgo-web-1 nginx -s reload` | **我方**（只做这一步） | 见下方复验清单 |
 | 2027-02-14（到期前 7 天） | 兜底复查 | 我方 | `status.sh` 剩余天数 ≥ 60 天 |
 | 2027-02-21 07:59 | **绝对截止** | — | 逾期全站 TLS 失败（HSTS 已开，浏览器不可绕过） |
+
+**2026-12-31 检查点实测**：两张证书 `notAfter Feb 20 23:59:59 2027 GMT`，**剩 51 天**；
+`https://quiz.openapp.asia/v1/meta` → 200；Atlas 已把换证日期写进其 `AGENTS.md` 第 6 节
+（额度 20 张/年，8 张够用），`status.sh` 的「TLS 证书」段剩 <14 天会 ⏳、过期 ❌。
+下次提醒 `2027-01-22 09:00`（`aut_20b7befba001vecIXAG6pQo1ly`）——若 Atlas 按 01-15 提前覆盖，
+可提前手工跑复验并删掉该提醒。
 
 复验清单（换证后必做）：
 
